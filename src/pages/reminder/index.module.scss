@@ -1,0 +1,321 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: $spacing-lg $page-padding $spacing-xl;
+}
+
+.headerCard {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-lg;
+  box-shadow: 0 8rpx 24rpx rgba(30, 58, 95, 0.2);
+}
+
+.title {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: $spacing-sm;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: $line-height-normal;
+}
+
+.countdownSection {
+  margin-top: $spacing-xl;
+  text-align: center;
+}
+
+.countdownLabel {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: $spacing-md;
+}
+
+.countdownDisplay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+}
+
+.timeBlock {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: $radius-md;
+  padding: $spacing-md $spacing-lg;
+  min-width: 120rpx;
+
+  .num {
+    font-size: 56rpx;
+    font-weight: $font-weight-bold;
+    color: $color-text-white;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .unit {
+    font-size: $font-size-xs;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 8rpx;
+  }
+}
+
+.timeSep {
+  font-size: 48rpx;
+  font-weight: $font-weight-bold;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1;
+  padding-bottom: 32rpx;
+}
+
+.timeActions {
+  display: flex;
+  gap: $spacing-md;
+  justify-content: center;
+}
+
+.timeBtn {
+  @include button-reset;
+  height: $button-height-sm;
+  padding: 0 $spacing-xl;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.setTimeBtn {
+  background: rgba(255, 255, 255, 0.95);
+  color: $color-primary;
+}
+
+.clearTimeBtn {
+  background: rgba(255, 255, 255, 0.2);
+  color: $color-text-white;
+}
+
+.quickBtns {
+  display: flex;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+  justify-content: center;
+}
+
+.quickBtn {
+  @include button-reset;
+  height: 56rpx;
+  padding: 0 $spacing-md;
+  border-radius: $radius-button;
+  background: rgba(255, 255, 255, 0.15);
+  color: $color-text-white;
+  font-size: $font-size-xs;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+.checkCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+}
+
+.checkHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.checkTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.checkProgress {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.progressText {
+  font-size: $font-size-sm;
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+.resetBtn {
+  @include button-reset;
+  height: 56rpx;
+  padding: 0 $spacing-md;
+  border-radius: $radius-button;
+  background: $color-bg-page;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.emptyTimeBox {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+  text-align: center;
+  margin-top: $spacing-lg;
+}
+
+.emptyTimeText {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: $line-height-loose;
+}
+
+.urgentBanner {
+  background: $color-fact-confidential-bg;
+  border: 2rpx solid $color-fact-confidential;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+
+  .icon {
+    font-size: 40rpx;
+    margin-right: $spacing-sm;
+  }
+
+  .text {
+    font-size: $font-size-sm;
+    color: $color-fact-confidential;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  @include flex-center;
+}
+
+.modalContent {
+  width: 686rpx;
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  margin: $page-padding;
+}
+
+.modalTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+  text-align: center;
+}
+
+.pickerWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+.pickerItem {
+  flex: 1;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  text-align: center;
+}
+
+.pickerLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-xs;
+}
+
+.pickerValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+}
+
+.pickerBtns {
+  display: flex;
+  gap: $spacing-xs;
+  justify-content: center;
+  margin-top: $spacing-sm;
+}
+
+.pickerBtn {
+  @include button-reset;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: $radius-round;
+  background: $color-bg-card;
+  color: $color-text-secondary;
+  font-size: $font-size-lg;
+  border: 1rpx solid $color-border;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.modalActions {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.cancelBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-md;
+  border-radius: $radius-button;
+  background: $color-bg-hover;
+  color: $color-text-secondary;
+  font-size: $font-size-md;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.saveBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-md;
+  border-radius: $radius-button;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  color: $color-text-white;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+
+  &:active {
+    opacity: 0.9;
+  }
+}

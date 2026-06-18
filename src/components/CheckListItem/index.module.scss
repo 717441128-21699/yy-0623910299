@@ -1,0 +1,66 @@
+@use '@/styles/variables.scss' as *;
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  padding: $spacing-lg 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.checkbox {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: $radius-sm;
+  border: 3rpx solid $color-border;
+  margin-right: $spacing-md;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+  transition: all $transition-base;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checked {
+  background: $color-primary;
+  border-color: $color-primary;
+
+  .checkMark {
+    display: block;
+  }
+}
+
+.checkMark {
+  display: none;
+  width: 24rpx;
+  height: 14rpx;
+  border-left: 4rpx solid $color-text-white;
+  border-bottom: 4rpx solid $color-text-white;
+  transform: rotate(-45deg) translate(2rpx, -2rpx);
+}
+
+.content {
+  flex: 1;
+}
+
+.label {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.labelChecked {
+  color: $color-text-tertiary;
+  text-decoration: line-through;
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}

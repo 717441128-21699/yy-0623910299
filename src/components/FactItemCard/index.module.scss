@@ -1,0 +1,106 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  position: relative;
+  overflow: hidden;
+
+  &:active {
+    opacity: 0.95;
+  }
+}
+
+.statusBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8rpx;
+  border-radius: $radius-lg 0 0 $radius-lg;
+}
+
+.confirmed {
+  background: $color-fact-confirmed-bg;
+  .statusBar {
+    background: $color-fact-confirmed;
+  }
+  .statusTag {
+    background: $color-fact-confirmed;
+  }
+}
+
+.verifying {
+  background: $color-fact-verifying-bg;
+  .statusBar {
+    background: $color-fact-verifying;
+  }
+  .statusTag {
+    background: $color-fact-verifying;
+  }
+}
+
+.confidential {
+  background: $color-fact-confidential-bg;
+  .statusBar {
+    background: $color-fact-confidential;
+  }
+  .statusTag {
+    background: $color-fact-confidential;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+  padding-left: $spacing-md;
+}
+
+.statusTag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: $radius-xs;
+  color: $color-text-white;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.content {
+  padding-left: $spacing-md;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  line-height: $line-height-loose;
+  word-break: break-all;
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-md;
+  padding-left: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.actionBtn {
+  @include button-reset;
+  height: $button-height-sm;
+  padding: 0 $spacing-lg;
+  border-radius: $radius-button;
+  background: $color-bg-hover;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+
+  &:active {
+    opacity: 0.8;
+    transform: scale(0.97);
+  }
+}
+
+.deleteBtn {
+  background: $color-fact-confidential-bg;
+  color: $color-fact-confidential;
+}
